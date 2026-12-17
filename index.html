@@ -3,167 +3,242 @@
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10251e">
-<title>NU UITA – Banii tăi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b23">
+<title>ZUNO</title>
 <style>
+:root{--bg:#0b1713;--card:#14251e;--green:#b7f36b;--muted:#9aafa3;--white:#f4f8f5;--red:#ff7777}
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6f4;color:#17251e;font-family:Arial,sans-serif}
-header{background:#10251e;color:white;padding:25px 20px 30px;border-radius:0 0 25px 25px}
-header h1{margin:0;font-size:27px}
-header p{color:#c3d6ca;margin:7px 0}
-.balance{font-size:34px;font-weight:bold;margin:20px 0 5px}
-main{padding:18px;max-width:600px;margin:auto}
-nav{display:flex;gap:7px;margin-bottom:20px}
-nav button{flex:1;padding:12px 4px;border:0;border-radius:12px;background:#dfe8e2;color:#234332;font-weight:bold}
-nav button.active{background:#176b49;color:white}
-.card{background:white;padding:17px;border-radius:17px;margin-bottom:14px;box-shadow:0 2px 9px #00000008}
-h2{font-size:19px;margin:5px 0 15px}
-input,select{width:100%;padding:14px;margin:6px 0;border:1px solid #dce5df;border-radius:10px;font-size:16px;background:white}
-.action{width:100%;padding:14px;border:0;border-radius:11px;background:#176b49;color:white;font-size:16px;font-weight:bold;margin-top:8px}
-.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #edf0ed}
-.item button{border:0;background:#fff0ed;color:#c34b37;padding:8px;border-radius:8px}
-.muted{color:#75847a;font-size:13px}
-.green{color:#168452}
-.red{color:#c44d3b}
-.hidden{display:none}
-footer{text-align:center;color:#8b978e;font-size:12px;padding:20px}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif;padding-bottom:85px}
+header{padding:25px 20px 15px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:29px;font-weight:900;letter-spacing:3px;color:var(--green)}
+.sub{font-size:12px;color:var(--muted);margin-top:4px}
+main{padding:10px 16px}
+h2{font-size:21px;margin:18px 0 12px}
+h3{font-size:16px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid #263d32;border-radius:18px;padding:17px;margin-bottom:13px}
+.balance{background:linear-gradient(135deg,#1d4935,#14251e);padding:22px}
+.balance small,.muted{color:var(--muted)}
+.amount{font-size:32px;font-weight:800;margin:10px 0;color:var(--green)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--card);padding:15px;border-radius:15px}
+.stat strong{display:block;font-size:20px;margin-top:8px}
+.green{color:var(--green)}.red{color:var(--red)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#102019;border-top:1px solid #294035;display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:var(--muted);font-size:11px;padding:5px}
+nav button.active{color:var(--green)}
+nav span{display:block;font-size:19px;margin-bottom:4px}
+.page{display:none}.page.active{display:block}
+input,select{width:100%;padding:13px;margin:6px 0 12px;border:1px solid #355044;border-radius:11px;background:#0d1d16;color:white;font-size:15px}
+label{font-size:12px;color:var(--muted)}
+.action{width:100%;padding:14px;border:0;border-radius:12px;background:var(--green);color:#14251e;font-weight:bold;font-size:15px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #294035}
+.item:last-child{border:0}
+.item small{display:block;color:var(--muted);margin-top:5px}
+.delete{background:#3a2424;color:#ffaaaa;border:0;border-radius:8px;padding:8px}
+.tag{font-size:11px;color:var(--green)}
+.empty{color:var(--muted);font-size:13px;padding:10px 0}
 </style>
 </head>
 <body>
 <header>
-<h1>🌿 NU UITA</h1>
-<p>Banii tăi. Organizarea ta.</p>
-<div class="muted" style="color:#c3d6ca">Sold estimat</div>
-<div class="balance" id="balance">0 lei</div>
-<p id="month"></p>
+ <div><div class="logo">ZUNO</div><div class="sub">Organizează-ți banii. Organizează-ți viața.</div></div>
+ <div style="font-size:25px">◈</div>
 </header>
 
 <main>
-<nav>
-<button class="active" onclick="show('home',this)">Acasă</button>
-<button onclick="show('money',this)">Bani</button>
-<button onclick="show('tasks',this)">Nu uita</button>
-</nav>
-
-<section id="home">
-<div class="card">
-<h2>📊 Situația ta</h2>
-<p>Venituri: <b class="green" id="income">0 lei</b></p>
-<p>Cheltuieli: <b class="red" id="expense">0 lei</b></p>
-</div>
-<div class="card">
-<h2>📅 Următoarele lucruri</h2>
-<div id="homeTasks"></div>
-</div>
-<div class="card">
-<h2>💡 Sfatul zilei</h2>
-<p>Urmărește-ți cheltuielile și încearcă să economisești puțin în fiecare lună.</p>
-</div>
+<section id="home" class="page active">
+ <h2>Panoul tău</h2>
+ <div class="card balance">
+  <small>Sold calculat</small>
+  <div class="amount" id="balance">0,00 lei</div>
+  <small>Venituri minus cheltuieli înregistrate</small>
+ </div>
+ <div class="stats">
+  <div class="stat"><small class="muted">Venituri</small><strong class="green" id="income">0 lei</strong></div>
+  <div class="stat"><small class="muted">Cheltuieli</small><strong class="red" id="expenses">0 lei</strong></div>
+ </div>
+ <h2>Pe scurt</h2>
+ <div class="stats">
+  <div class="stat"><small class="muted">Abonamente</small><strong id="subTotal">0 lei</strong></div>
+  <div class="stat"><small class="muted">Facturi</small><strong id="billTotal">0 lei</strong></div>
+ </div>
+ <h2>Ultimele tranzacții</h2>
+ <div class="card" id="recent"></div>
 </section>
 
-<section id="money" class="hidden">
-<div class="card">
-<h2>➕ Adaugă o tranzacție</h2>
-<input id="amount" type="number" min="0.01" step="0.01" placeholder="Suma în lei">
-<input id="description" placeholder="Ex: Salariu, cumpărături...">
-<select id="type">
-<option value="expense">Cheltuială</option>
-<option value="income">Venit</option>
-</select>
-<button class="action" onclick="addTransaction()">Salvează tranzacția</button>
-</div>
-<div class="card">
-<h2>📒 Istoric</h2>
-<div id="transactions"></div>
-</div>
+<section id="transactions" class="page">
+ <h2>Tranzacții</h2>
+ <div class="card">
+  <h3>Adaugă o tranzacție</h3>
+  <label>Descriere</label><input id="tName" placeholder="Ex: Salariu, cumpărături">
+  <label>Sumă (lei)</label><input id="tAmount" type="number" min="0" step="0.01" placeholder="0">
+  <label>Tip</label><select id="tType"><option value="expense">Cheltuială</option><option value="income">Venit</option></select>
+  <label>Categorie</label><select id="tCategory"><option>Mâncare</option><option>Transport</option><option>Casă</option><option>Sănătate</option><option>Divertisment</option><option>Salariu</option><option>Altele</option></select>
+  <label>Data</label><input id="tDate" type="date">
+  <button class="action" onclick="addTransaction()">Adaugă tranzacția</button>
+ </div>
+ <h3>Istoric</h3><div class="card" id="transactionList"></div>
 </section>
 
-<section id="tasks" class="hidden">
-<div class="card">
-<h2>🔔 Adaugă o reamintire</h2>
-<input id="taskName" placeholder="Ex: Plătește factura">
-<input id="taskDate" type="date">
-<button class="action" onclick="addTask()">Adaugă reamintire</button>
-</div>
-<div class="card">
-<h2>Lista ta</h2>
-<div id="tasksList"></div>
-</div>
+<section id="recurring" class="page">
+ <h2>Abonamente</h2>
+ <div class="card">
+  <h3>Adaugă abonament</h3>
+  <label>Nume</label><input id="sName" placeholder="Ex: Netflix">
+  <label>Sumă (lei)</label><input id="sAmount" type="number" min="0" step="0.01">
+  <label>Următoarea plată</label><input id="sDate" type="date">
+  <label>Frecvență</label><select id="sFreq"><option value="1">Lunar</option><option value="12">Anual</option></select>
+  <button class="action" onclick="addRecurring('subs')">Adaugă abonamentul</button>
+ </div>
+ <div class="card"><h3>Lista abonamentelor</h3><div id="subsList"></div></div>
+ <h2>Facturi și rate</h2>
+ <div class="card">
+  <h3>Adaugă o factură sau rată</h3>
+  <label>Denumire</label><input id="bName" placeholder="Ex: Chirie, curent, rată">
+  <label>Sumă (lei)</label><input id="bAmount" type="number" min="0" step="0.01">
+  <label>Scadență</label><input id="bDate" type="date">
+  <label>Frecvență</label><select id="bFreq"><option value="1">Lunar</option><option value="12">Anual</option><option value="0">O singură dată</option></select>
+  <button class="action" onclick="addRecurring('bills')">Adaugă factura</button>
+ </div>
+ <div class="card"><h3>Facturi și rate</h3><div id="billsList"></div></div>
+</section>
+
+<section id="car" class="page">
+ <h2>Mașina mea</h2>
+ <div class="card">
+  <h3>Adaugă o cheltuială auto</h3>
+  <label>Tip cheltuială</label><select id="cName"><option>RCA</option><option>CASCO</option><option>ITP</option><option>Rovinietă</option><option>Combustibil</option><option>Reparații</option><option>Impozit</option><option>Anvelope</option><option>Altele</option></select>
+  <label>Sumă (lei)</label><input id="cAmount" type="number" min="0" step="0.01">
+  <label>Data plății</label><input id="cDate" type="date">
+  <button class="action" onclick="addCar()">Adaugă cheltuiala</button>
+ </div>
+ <div class="card"><h3>Cheltuieli auto</h3><div id="carList"></div></div>
+</section>
+
+<section id="calendar" class="page">
+ <h2>Calendar și termene</h2>
+ <div class="card">
+  <h3>Adaugă un eveniment</h3>
+  <label>Eveniment</label><input id="eName" placeholder="Ex: Programare medic">
+  <label>Data</label><input id="eDate" type="date">
+  <label>Ora (opțional)</label><input id="eTime" type="time">
+  <button class="action" onclick="addEvent()">Adaugă evenimentul</button>
+ </div>
+ <div class="card"><h3>Evenimentele mele</h3><div id="eventList"></div></div>
+ <p class="muted">Evenimentele sunt afișate în aplicație. Momentan nu trimit notificări automate.</p>
+</section>
+
+<section id="settings" class="page">
+ <h2>Setări ZUNO</h2>
+ <div class="card">
+  <h3>Datele tale</h3>
+  <p class="muted">Datele sunt salvate local în browserul acestui dispozitiv.</p>
+  <button class="action" onclick="exportData()">Descarcă o copie de siguranță</button>
+ </div>
+ <div class="card">
+  <h3>Ștergere date</h3>
+  <p class="muted">Atenție: această acțiune șterge toate datele salvate în ZUNO pe acest dispozitiv.</p>
+  <button class="action" style="background:#7d3434;color:white" onclick="clearData()">Șterge toate datele</button>
+ </div>
 </section>
 </main>
-<footer>NU UITA – versiunea 1.0</footer>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)"><span>⌂</span>Acasă</button>
+ <button onclick="showPage('transactions',this)"><span>↕</span>Bani</button>
+ <button onclick="showPage('recurring',this)"><span>▤</span>Facturi</button>
+ <button onclick="showPage('car',this)"><span>◇</span>Auto</button>
+ <button onclick="showPage('calendar',this)"><span>▦</span>Calendar</button>
+ <button onclick="showPage('settings',this)"><span>⚙</span>Setări</button>
+</nav>
 
 <script>
-const load=(key)=>JSON.parse(localStorage.getItem(key)||"[]");
-let transactions=load("nuuita_transactions");
-let tasks=load("nuuita_tasks");
-
+const defaults={transactions:[],subs:[],bills:[],car:[],events:[]};
+let data;
+try{
+ data=JSON.parse(localStorage.getItem('zuno3_data'))||structuredClone(defaults);
+}catch(e){data=structuredClone(defaults)}
 function save(){
-localStorage.setItem("nuuita_transactions",JSON.stringify(transactions));
-localStorage.setItem("nuuita_tasks",JSON.stringify(tasks));
-render();
+ localStorage.setItem('zuno3_data',JSON.stringify(data));
+ render();
 }
-function money(n){return n.toLocaleString("ro-RO",{maximumFractionDigits:2})+" lei"}
-function show(id,button){
-document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-render();
+function money(n){return Number(n||0).toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2})+' lei'}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
 }
 function addTransaction(){
-let amount=Number(document.getElementById("amount").value);
-let description=document.getElementById("description").value.trim();
-let type=document.getElementById("type").value;
-if(amount<=0||!description){alert("Completează suma și descrierea.");return}
-transactions.unshift({amount,description,type,date:new Date().toLocaleDateString("ro-RO")});
-document.getElementById("amount").value="";
-document.getElementById("description").value="";
-save();
-alert("Tranzacție salvată!");
+ const name=tName.value.trim(),amount=Number(tAmount.value);
+ if(!name||amount<=0||!Number.isFinite(amount)){alert('Completează descrierea și o sumă validă.');return}
+ data.transactions.unshift({id:Date.now(),name,amount,type:tType.value,category:tCategory.value,date:tDate.value||today()});
+ tName.value='';tAmount.value='';save();
 }
-function addTask(){
-let name=document.getElementById("taskName").value.trim();
-let date=document.getElementById("taskDate").value;
-if(!name||!date){alert("Completează descrierea și data.");return}
-tasks.push({name,date,done:false});
-document.getElementById("taskName").value="";
-document.getElementById("taskDate").value="";
-save();
-alert("Reamintire adăugată!");
+function addRecurring(kind){
+ const prefix=kind==='subs'?'s':'b';
+ const name=document.getElementById(prefix+'Name').value.trim();
+ const amount=Number(document.getElementById(prefix+'Amount').value);
+ const date=document.getElementById(prefix+'Date').value;
+ const freq=kind==='subs'?Number(sFreq.value):Number(bFreq.value);
+ if(!name||amount<=0||!date){alert('Completează toate câmpurile.');return}
+ data[kind].push({id:Date.now(),name,amount,date,freq,paid:false});
+ document.getElementById(prefix+'Name').value='';
+ document.getElementById(prefix+'Amount').value='';
+ save();
 }
-function deleteTransaction(i){
-if(confirm("Ștergi această tranzacție?")){
-transactions.splice(i,1);save();
-}}
-function deleteTask(i){
-tasks.splice(i,1);save();
+function addCar(){
+ const name=cName.value,amount=Number(cAmount.value),date=cDate.value;
+ if(amount<=0||!date){alert('Completează suma și data.');return}
+ data.car.unshift({id:Date.now(),name,amount,date});
+ cAmount.value='';save();
 }
-function toggleTask(i){
-tasks[i].done=!tasks[i].done;save();
+function addEvent(){
+ const name=eName.value.trim(),date=eDate.value;
+ if(!name||!date){alert('Completează evenimentul și data.');return}
+ data.events.push({id:Date.now(),name,date,time:eTime.value});
+ eName.value='';eTime.value='';save();
+}
+function removeItem(kind,id){
+ if(!confirm('Ștergi această înregistrare?'))return;
+ data[kind]=data[kind].filter(x=>x.id!==id);save();
+}
+function togglePaid(id){
+ const item=data.bills.find(x=>x.id===id);
+ if(item){item.paid=!item.paid;save()}
+}
+function today(){return new Date().toISOString().slice(0,10)}
+function row(item,kind,extra=''){
+ return `<div class="item"><div><b>${safe(item.name)}</b><small>${safe(item.date||'')}</small>${extra}</div><div style="text-align:right"><b>${money(item.amount)}</b><br><button class="delete" onclick="removeItem('${kind}',${item.id})">Șterge</button></div></div>`
 }
 function render(){
-let inc=transactions.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0);
-let exp=transactions.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0);
-document.getElementById("balance").textContent=money(inc-exp);
-document.getElementById("income").textContent=money(inc);
-document.getElementById("expense").textContent=money(exp);
-document.getElementById("transactions").innerHTML=transactions.map((t,i)=>`
-<div class="item"><div><b>${escapeText(t.description)}</b><div class="muted">${t.date}</div></div>
-<div><b class="${t.type==="income"?"green":"red"}">${t.type==="income"?"+":"-"}${money(t.amount)}</b>
-<button onclick="deleteTransaction(${i})">Șterge</button></div></div>`).join("")||"<p class='muted'>Nu ai tranzacții încă.</p>";
-let list=tasks.map((t,i)=>`<div class="item">
-<div><b style="${t.done?'text-decoration:line-through':''}">${escapeText(t.name)}</b><div class="muted">${t.date}</div></div>
-<div><button onclick="toggleTask(${i})">${t.done?"Refă":"Gata"}</button> <button onclick="deleteTask(${i})">Șterge</button></div>
-</div>`).join("")||"<p class='muted'>Nu ai reamintiri încă.</p>";
-document.getElementById("tasksList").innerHTML=list;
-document.getElementById("homeTasks").innerHTML=tasks.filter(t=>!t.done).slice(0,5).map(t=>`<div class="item"><b>${escapeText(t.name)}</b><span class="muted">${t.date}</span></div>`).join("")||"<p class='muted'>Nu ai lucruri programate.</p>";
+ const month=today().slice(0,7);
+ const tx=data.transactions.filter(x=>(x.date||'').slice(0,7)===month);
+ const inc=tx.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0);
+ const exp=tx.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);
+ balance.textContent=money(inc-exp);
+ income.textContent=money(inc);expenses.textContent=money(exp);
+ subTotal.textContent=money(data.subs.reduce((s,x)=>s+x.amount*12/x.freq,0));
+ billTotal.textContent=money(data.bills.filter(x=>!x.paid).reduce((s,x)=>s+(x.freq?x.amount*12/x.freq:x.amount),0));
+ recent.innerHTML=tx.length?tx.slice(0,5).map(x=>row(x,'transactions',`<small>${safe(x.category)}</small>`)).join(''):'<div class="empty">Nu ai tranzacții luna aceasta.</div>';
+ transactionList.innerHTML=data.transactions.length?data.transactions.map(x=>row(x,'transactions',`<small>${safe(x.category)} · ${x.type==='income'?'Venit':'Cheltuială'}</small>`)).join(''):'<div class="empty">Nu ai tranzacții.</div>';
+ subsList.innerHTML=data.subs.length?data.subs.map(x=>row(x,'subs',`<small>Următoarea plată · ${x.freq===12?'Anual':'Lunar'}</small>`)).join(''):'<div class="empty">Nu ai abonamente adăugate.</div>';
+ billsList.innerHTML=data.bills.length?data.bills.map(x=>`<div class="item"><div><b>${safe(x.name)}</b><small>Scadență: ${safe(x.date)} · ${x.paid?'Achitată':'Neachitată'}</small><button class="delete" onclick="togglePaid(${x.id})">${x.paid?'Marchează neachitată':'Marchează achitată'}</button></div><div style="text-align:right"><b>${money(x.amount)}</b><br><button class="delete" onclick="removeItem('bills',${x.id})">Șterge</button></div></div>`).join(''):'<div class="empty">Nu ai facturi adăugate.</div>';
+ carList.innerHTML=data.car.length?data.car.map(x=>row(x,'car')).join(''):'<div class="empty">Nu ai cheltuieli auto.</div>';
+ eventList.innerHTML=data.events.length?data.events.sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<div class="item"><div><b>${safe(x.name)}</b><small>${safe(x.date)} ${safe(x.time||'')}</small></div><button class="delete" onclick="removeItem('events',${x.id})">Șterge</button></div>`).join(''):'<div class="empty">Nu ai evenimente adăugate.</div>';
 }
-function escapeText(s){
-return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function exportData(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='zuno-backup.json';a.click();URL.revokeObjectURL(url);
 }
-document.getElementById("month").textContent=new Date().toLocaleDateString("ro-RO",{month:"long",year:"numeric"});
+function clearData(){
+ if(!confirm('Ești sigur? Datele vor fi șterse definitiv de pe acest dispozitiv.'))return;
+ data=structuredClone(defaults);save();
+}
+[tDate,sDate,bDate,cDate,eDate].forEach(el=>el.value=today());
 render();
 </script>
 </body>
