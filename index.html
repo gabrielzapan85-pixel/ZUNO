@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10251e">
+<title>NU UITA – Banii tăi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f4;color:#17251e;font-family:Arial,sans-serif}
+header{background:#10251e;color:white;padding:25px 20px 30px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:27px}
+header p{color:#c3d6ca;margin:7px 0}
+.balance{font-size:34px;font-weight:bold;margin:20px 0 5px}
+main{padding:18px;max-width:600px;margin:auto}
+nav{display:flex;gap:7px;margin-bottom:20px}
+nav button{flex:1;padding:12px 4px;border:0;border-radius:12px;background:#dfe8e2;color:#234332;font-weight:bold}
+nav button.active{background:#176b49;color:white}
+.card{background:white;padding:17px;border-radius:17px;margin-bottom:14px;box-shadow:0 2px 9px #00000008}
+h2{font-size:19px;margin:5px 0 15px}
+input,select{width:100%;padding:14px;margin:6px 0;border:1px solid #dce5df;border-radius:10px;font-size:16px;background:white}
+.action{width:100%;padding:14px;border:0;border-radius:11px;background:#176b49;color:white;font-size:16px;font-weight:bold;margin-top:8px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #edf0ed}
+.item button{border:0;background:#fff0ed;color:#c34b37;padding:8px;border-radius:8px}
+.muted{color:#75847a;font-size:13px}
+.green{color:#168452}
+.red{color:#c44d3b}
+.hidden{display:none}
+footer{text-align:center;color:#8b978e;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌿 NU UITA</h1>
+<p>Banii tăi. Organizarea ta.</p>
+<div class="muted" style="color:#c3d6ca">Sold estimat</div>
+<div class="balance" id="balance">0 lei</div>
+<p id="month"></p>
+</header>
+
+<main>
+<nav>
+<button class="active" onclick="show('home',this)">Acasă</button>
+<button onclick="show('money',this)">Bani</button>
+<button onclick="show('tasks',this)">Nu uita</button>
+</nav>
+
+<section id="home">
+<div class="card">
+<h2>📊 Situația ta</h2>
+<p>Venituri: <b class="green" id="income">0 lei</b></p>
+<p>Cheltuieli: <b class="red" id="expense">0 lei</b></p>
+</div>
+<div class="card">
+<h2>📅 Următoarele lucruri</h2>
+<div id="homeTasks"></div>
+</div>
+<div class="card">
+<h2>💡 Sfatul zilei</h2>
+<p>Urmărește-ți cheltuielile și încearcă să economisești puțin în fiecare lună.</p>
+</div>
+</section>
+
+<section id="money" class="hidden">
+<div class="card">
+<h2>➕ Adaugă o tranzacție</h2>
+<input id="amount" type="number" min="0.01" step="0.01" placeholder="Suma în lei">
+<input id="description" placeholder="Ex: Salariu, cumpărături...">
+<select id="type">
+<option value="expense">Cheltuială</option>
+<option value="income">Venit</option>
+</select>
+<button class="action" onclick="addTransaction()">Salvează tranzacția</button>
+</div>
+<div class="card">
+<h2>📒 Istoric</h2>
+<div id="transactions"></div>
+</div>
+</section>
+
+<section id="tasks" class="hidden">
+<div class="card">
+<h2>🔔 Adaugă o reamintire</h2>
+<input id="taskName" placeholder="Ex: Plătește factura">
+<input id="taskDate" type="date">
+<button class="action" onclick="addTask()">Adaugă reamintire</button>
+</div>
+<div class="card">
+<h2>Lista ta</h2>
+<div id="tasksList"></div>
+</div>
+</section>
+</main>
+<footer>NU UITA – versiunea 1.0</footer>
+
+<script>
+const load=(key)=>JSON.parse(localStorage.getItem(key)||"[]");
+let transactions=load("nuuita_transactions");
+let tasks=load("nuuita_tasks");
+
+function save(){
+localStorage.setItem("nuuita_transactions",JSON.stringify(transactions));
+localStorage.setItem("nuuita_tasks",JSON.stringify(tasks));
+render();
+}
+function money(n){return n.toLocaleString("ro-RO",{maximumFractionDigits:2})+" lei"}
+function show(id,button){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+render();
+}
+function addTransaction(){
+let amount=Number(document.getElementById("amount").value);
+let description=document.getElementById("description").value.trim();
+let type=document.getElementById("type").value;
+if(amount<=0||!description){alert("Completează suma și descrierea.");return}
+transactions.unshift({amount,description,type,date:new Date().toLocaleDateString("ro-RO")});
+document.getElementById("amount").value="";
+document.getElementById("description").value="";
+save();
+alert("Tranzacție salvată!");
+}
+function addTask(){
+let name=document.getElementById("taskName").value.trim();
+let date=document.getElementById("taskDate").value;
+if(!name||!date){alert("Completează descrierea și data.");return}
+tasks.push({name,date,done:false});
+document.getElementById("taskName").value="";
+document.getElementById("taskDate").value="";
+save();
+alert("Reamintire adăugată!");
+}
+function deleteTransaction(i){
+if(confirm("Ștergi această tranzacție?")){
+transactions.splice(i,1);save();
+}}
+function deleteTask(i){
+tasks.splice(i,1);save();
+}
+function toggleTask(i){
+tasks[i].done=!tasks[i].done;save();
+}
+function render(){
+let inc=transactions.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0);
+let exp=transactions.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0);
+document.getElementById("balance").textContent=money(inc-exp);
+document.getElementById("income").textContent=money(inc);
+document.getElementById("expense").textContent=money(exp);
+document.getElementById("transactions").innerHTML=transactions.map((t,i)=>`
+<div class="item"><div><b>${escapeText(t.description)}</b><div class="muted">${t.date}</div></div>
+<div><b class="${t.type==="income"?"green":"red"}">${t.type==="income"?"+":"-"}${money(t.amount)}</b>
+<button onclick="deleteTransaction(${i})">Șterge</button></div></div>`).join("")||"<p class='muted'>Nu ai tranzacții încă.</p>";
+let list=tasks.map((t,i)=>`<div class="item">
+<div><b style="${t.done?'text-decoration:line-through':''}">${escapeText(t.name)}</b><div class="muted">${t.date}</div></div>
+<div><button onclick="toggleTask(${i})">${t.done?"Refă":"Gata"}</button> <button onclick="deleteTask(${i})">Șterge</button></div>
+</div>`).join("")||"<p class='muted'>Nu ai reamintiri încă.</p>";
+document.getElementById("tasksList").innerHTML=list;
+document.getElementById("homeTasks").innerHTML=tasks.filter(t=>!t.done).slice(0,5).map(t=>`<div class="item"><b>${escapeText(t.name)}</b><span class="muted">${t.date}</span></div>`).join("")||"<p class='muted'>Nu ai lucruri programate.</p>";
+}
+function escapeText(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+document.getElementById("month").textContent=new Date().toLocaleDateString("ro-RO",{month:"long",year:"numeric"});
+render();
+</script>
+</body>
+</html>
