@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#0b1713">
 <title>ZUNO</title>
-
 <style>
 :root{
  --bg:#0b1713;--card:#14251e;--green:#b7f36b;
@@ -44,8 +43,6 @@ label{font-size:13px;color:var(--muted)}
 .item small{display:block;color:var(--muted);margin-top:5px}
 .delete{background:#3a2424;color:#ffaaaa;border:0;border-radius:9px;padding:9px;font-size:12px}
 .empty{color:var(--muted);font-size:13px;padding:12px 0}
-
-/* BARA DE NAVIGARE */
 nav{
  position:fixed;bottom:0;left:0;right:0;
  background:#102019;border-top:1px solid #294035;
@@ -66,8 +63,6 @@ nav button svg{
  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
 }
 nav button:active{transform:scale(.94)}
-
-/* CALENDAR */
 .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;width:100%}
 .calendar-heading{text-align:center;color:var(--muted);font-size:12px}
 .calendar-day{
@@ -90,7 +85,6 @@ nav button:active{transform:scale(.94)}
 }
 </style>
 </head>
-
 <body>
 <header>
  <div>
@@ -99,9 +93,7 @@ nav button:active{transform:scale(.94)}
  </div>
  <div style="font-size:25px;color:#b7f36b">◈</div>
 </header>
-
 <main>
-
 <section id="home" class="page active">
  <h2>Panoul tău</h2>
  <div class="card balance">
@@ -115,7 +107,7 @@ nav button:active{transform:scale(.94)}
  </div>
  <h2>Pe scurt</h2>
  <div class="stats">
-  <div class="stat"><small class="muted">Abonamente / lună</small><strong id="subTotal">0 lei</strong></div>
+  <div class="stat"><small class="muted">Abonamentele mele</small><strong id="subTotal">0 lei</strong></div>
   <div class="stat"><small class="muted">Facturi / lună</small><strong id="billTotal">0 lei</strong></div>
  </div>
  <h2>Ultimele tranzacții</h2>
@@ -126,10 +118,8 @@ nav button:active{transform:scale(.94)}
  <h2>Tranzacții</h2>
  <div class="card">
   <h3>Adaugă o tranzacție</h3>
-  <label>Descriere</label>
-  <input id="tName" placeholder="Ex: Salariu, cumpărături">
-  <label>Sumă (lei)</label>
-  <input id="tAmount" type="number" min="0" step="0.01" placeholder="0">
+  <label>Descriere</label><input id="tName" placeholder="Ex: Salariu, cumpărături">
+  <label>Sumă (lei)</label><input id="tAmount" type="number" min="0" step="0.01" placeholder="0">
   <label>Tip</label>
   <select id="tType"><option value="expense">Cheltuială</option><option value="income">Venit</option></select>
   <label>Categorie</label>
@@ -137,12 +127,10 @@ nav button:active{transform:scale(.94)}
    <option>Mâncare</option><option>Transport</option><option>Casă</option>
    <option>Sănătate</option><option>Divertisment</option><option>Salariu</option><option>Altele</option>
   </select>
-  <label>Data</label>
-  <input id="tDate" type="date">
+  <label>Data</label><input id="tDate" type="date">
   <button class="action" onclick="addTransaction()">Adaugă tranzacția</button>
  </div>
- <h3>Istoric</h3>
- <div class="card" id="transactionList"></div>
+ <h3>Istoric</h3><div class="card" id="transactionList"></div>
 </section>
 
 <section id="recurring" class="page">
@@ -157,7 +145,6 @@ nav button:active{transform:scale(.94)}
   <button class="action" onclick="addRecurring('subs')">Adaugă abonamentul</button>
  </div>
  <div class="card"><h3>Lista abonamentelor</h3><div id="subsList"></div></div>
-
  <h2>Facturi și rate</h2>
  <div class="card">
   <h3>Adaugă o factură sau rată</h3>
@@ -201,8 +188,7 @@ nav button:active{transform:scale(.94)}
   <div class="calendar-grid" style="margin-top:18px">
    <div class="calendar-heading">Lu</div><div class="calendar-heading">Ma</div>
    <div class="calendar-heading">Mi</div><div class="calendar-heading">Jo</div>
-   <div class="calendar-heading">Vi</div><div class="calendar-heading">Sâ</div>
-   <div class="calendar-heading">Du</div>
+   <div class="calendar-heading">Vi</div><div class="calendar-heading">Sâ</div><div class="calendar-heading">Du</div>
   </div>
   <div class="calendar-grid" id="calendarDays" style="margin-top:9px"></div>
   <div class="legend">
@@ -211,10 +197,7 @@ nav button:active{transform:scale(.94)}
    <span>◎ Astăzi</span>
   </div>
  </div>
- <div class="card">
-  <h3 id="selectedDateTitle">Programările zilei</h3>
-  <div id="selectedDayEvents"></div>
- </div>
+ <div class="card"><h3 id="selectedDateTitle">Programările zilei</h3><div id="selectedDayEvents"></div></div>
  <div class="card">
   <h3>Adaugă un eveniment</h3>
   <label>Eveniment</label><input id="eName" placeholder="Ex: Programare medic">
@@ -240,31 +223,24 @@ nav button:active{transform:scale(.94)}
 </section>
 </main>
 
-<!-- BARA NOUĂ CU PICTOGRAME SVG -->
 <nav>
  <button class="active" onclick="showPage('home',this)">
-  <span><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>
-  Acasă
+  <span><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Acasă
  </button>
  <button onclick="showPage('transactions',this)">
-  <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span>
-  Bani
+  <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span>Bani
  </button>
  <button onclick="showPage('recurring',this)">
-  <span><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg></span>
-  Facturi
+  <span><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg></span>Facturi
  </button>
  <button onclick="showPage('car',this)">
-  <span><svg viewBox="0 0 24 24"><path d="m5 11 2-5h10l2 5M3 11h18v8H3zM6 19v2m12-2v2M6 15h2m8 0h2"/></svg></span>
-  Auto
+  <span><svg viewBox="0 0 24 24"><path d="m5 11 2-5h10l2 5M3 11h18v8H3zM6 19v2m12-2v2M6 15h2m8 0h2"/></svg></span>Auto
  </button>
  <button onclick="showPage('calendar',this)">
-  <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg></span>
-  Calendar
+  <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg></span>Calendar
  </button>
  <button onclick="showPage('settings',this)">
-  <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7z"/></svg></span>
-  Setări
+  <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7z"/></svg></span>Setări
  </button>
 </nav>
 
@@ -272,12 +248,11 @@ nav button:active{transform:scale(.94)}
 const defaults={transactions:[],subs:[],bills:[],car:[],events:[]};
 let data;
 try{
- data=JSON.parse(localStorage.getItem('zuno3_data'))||structuredClone(defaults);
-}catch(e){data=structuredClone(defaults)}
+ data=JSON.parse(localStorage.getItem('zuno3_data'))||JSON.parse(JSON.stringify(defaults));
+}catch(e){data=JSON.parse(JSON.stringify(defaults))}
 for(const key of Object.keys(defaults)){
  if(!Array.isArray(data[key]))data[key]=[];
 }
-
 function save(){
  localStorage.setItem('zuno3_data',JSON.stringify(data));
  render();
@@ -293,7 +268,6 @@ function localDate(d){
  return `${y}-${m}-${day}`;
 }
 function today(){return localDate(new Date())}
-
 function showPage(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
@@ -301,14 +275,12 @@ function showPage(id,btn){
  btn.classList.add('active');
  if(id==='calendar')renderCalendar();
 }
-
 function addTransaction(){
  const name=tName.value.trim(),amount=Number(tAmount.value);
  if(!name||amount<=0||!Number.isFinite(amount)){alert('Completează descrierea și o sumă validă.');return}
  data.transactions.unshift({id:Date.now(),name,amount,type:tType.value,category:tCategory.value,date:tDate.value||today()});
  tName.value='';tAmount.value='';save();
 }
-
 function addRecurring(kind){
  const prefix=kind==='subs'?'s':'b';
  const name=document.getElementById(prefix+'Name').value.trim();
@@ -321,21 +293,18 @@ function addRecurring(kind){
  document.getElementById(prefix+'Amount').value='';
  save();
 }
-
 function addCar(){
  const name=cName.value,amount=Number(cAmount.value),date=cDate.value;
  if(amount<=0||!date){alert('Completează suma și data.');return}
  data.car.unshift({id:Date.now(),name,amount,date});
  cAmount.value='';save();
 }
-
 function addEvent(){
  const name=eName.value.trim(),date=eDate.value;
  if(!name||!date){alert('Completează evenimentul și data.');return}
  data.events.push({id:Date.now(),name,date,time:eTime.value});
  eName.value='';eTime.value='';save();
 }
-
 function removeItem(kind,id){
  if(!confirm('Ștergi această înregistrare?'))return;
  data[kind]=data[kind].filter(x=>x.id!==id);save();
@@ -351,11 +320,8 @@ function toggleSubscription(id){
 function row(item,kind,extra=''){
  return `<div class="item"><div><b>${safe(item.name)}</b><small>${safe(item.date||'')}</small>${extra}</div><div style="text-align:right;flex-shrink:0"><b>${money(item.amount)}</b><br><button class="delete" onclick="removeItem('${kind}',${item.id})">Șterge</button></div></div>`;
 }
-
-/* CALENDAR LUNAR */
 let calendarMonth=new Date();
 let selectedCalendarDate=today();
-
 function changeMonth(amount){
  calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+amount,1);
  renderCalendar();
@@ -367,13 +333,11 @@ function renderCalendar(){
  const year=calendarMonth.getFullYear(),month=calendarMonth.getMonth();
  document.getElementById('calendarMonth').textContent=
  new Intl.DateTimeFormat('ro-RO',{month:'long',year:'numeric'}).format(calendarMonth);
-
  const offset=(new Date(year,month,1).getDay()+6)%7;
  const days=new Date(year,month+1,0).getDate();
  const total=Math.ceil((offset+days)/7)*7;
  const now=today();
  let html='';
-
  for(let i=0;i<total;i++){
   const number=i-offset+1;
   if(number<1||number>days){html+='<div></div>';continue}
@@ -384,35 +348,33 @@ function renderCalendar(){
   html+=`<button class="calendar-day ${busy?'busy':''} ${selected?'selected':''} ${isToday?'today':''}" onclick="selectCalendarDay('${date}')">${number}</button>`;
  }
  document.getElementById('calendarDays').innerHTML=html;
-
  const parts=selectedCalendarDate.split('-').map(Number);
  document.getElementById('selectedDateTitle').textContent=
  new Date(parts[0],parts[1]-1,parts[2]).toLocaleDateString('ro-RO',{day:'numeric',month:'long',year:'numeric'});
-
  const events=data.events.filter(e=>e.date===selectedCalendarDate);
  document.getElementById('selectedDayEvents').innerHTML=events.length
  ?events.map(e=>`<div class="item"><div><b>${safe(e.name)}</b><small>${safe(e.time||'Fără oră')}</small></div><button class="delete" onclick="removeItem('events',${e.id})">Șterge</button></div>`).join('')
  :'<div class="empty">Nu ai programări în această zi.</div>';
 }
-
 function render(){
  const month=today().slice(0,7);
  const tx=data.transactions.filter(x=>(x.date||'').slice(0,7)===month);
  const inc=tx.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount),0);
  const exp=tx.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.amount),0);
-
  balance.textContent=money(inc-exp);
  income.textContent=money(inc);
  expenses.textContent=money(exp);
 
- subTotal.textContent=money(data.subs.filter(x=>x.active!==false)
- .reduce((s,x)=>s+Number(x.amount)*12/(Number(x.freq)||1),0));
+ // TOTALUL ABONAMENTELOR ACTIVE: sumele se adună exact cum au fost introduse.
+ subTotal.textContent=money(data.subs
+  .filter(x=>x.active!==false)
+  .reduce((s,x)=>s+Number(x.amount||0),0));
 
+ // Facturile rămân calculate lunar, separat de abonamente.
  billTotal.textContent=money(data.bills.filter(x=>!x.paid)
- .reduce((s,x)=>s+(x.freq?Number(x.amount)*12/Number(x.freq):Number(x.amount)),0));
+  .reduce((s,x)=>s+(x.freq?Number(x.amount)*12/Number(x.freq):Number(x.amount)),0));
 
  recent.innerHTML=tx.length?tx.slice(0,5).map(x=>row(x,'transactions',`<small>${safe(x.category)}</small>`)).join(''):'<div class="empty">Nu ai tranzacții luna aceasta.</div>';
-
  transactionList.innerHTML=data.transactions.length
  ?data.transactions.map(x=>row(x,'transactions',`<small>${safe(x.category)} · ${x.type==='income'?'Venit':'Cheltuială'}</small>`)).join('')
  :'<div class="empty">Nu ai tranzacții.</div>';
@@ -430,11 +392,9 @@ function render(){
   <button class="delete" onclick="togglePaid(${x.id})">${x.paid?'Marchează neachitată':'Marchează achitată'}</button></div>
   <div style="text-align:right;flex-shrink:0"><b>${money(x.amount)}</b><br><button class="delete" onclick="removeItem('bills',${x.id})">Șterge</button></div>
  </div>`).join(''):'<div class="empty">Nu ai facturi adăugate.</div>';
-
  carList.innerHTML=data.car.length?data.car.map(x=>row(x,'car')).join(''):'<div class="empty">Nu ai cheltuieli auto.</div>';
  renderCalendar();
 }
-
 function exportData(){
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
@@ -442,9 +402,8 @@ function exportData(){
 }
 function clearData(){
  if(!confirm('Ești sigur? Datele vor fi șterse definitiv de pe acest dispozitiv.'))return;
- data=structuredClone(defaults);save();
+ data=JSON.parse(JSON.stringify(defaults));save();
 }
-
 ['tDate','sDate','bDate','cDate','eDate'].forEach(id=>{
  document.getElementById(id).value=today();
 });
