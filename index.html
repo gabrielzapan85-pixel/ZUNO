@@ -3,9 +3,9 @@
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#103c31">
-<title>ZUNO — Organizarea banilor tăi</title>
+<title>ZUNO — Organizarea ta</title>
 <style>
 :root{
  --green:#103c31;--green2:#174c3e;--mint:#b8e4d0;
@@ -39,7 +39,7 @@ h3{font-size:15px;font-weight:500;margin:0}
 .hero{background:linear-gradient(135deg,#103c31,#205a47);color:white;border-radius:26px;padding:23px 22px 21px;box-shadow:0 10px 28px #103c3118;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff13;border-radius:50%;right:-75px;top:-95px;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff05}
 .hero-label{font-size:12px;color:#c1d9cd;letter-spacing:.3px}
-.hero-amount{font-size:35px;font-weight:350;letter-spacing:-1px;margin:12px 0 19px}
+.hero-amount{font-size:35px;font-weight:350;letter-spacing:-1px;margin:12px 0 19px;overflow-wrap:anywhere}
 .hero-bottom{display:flex;gap:15px;border-top:1px solid #ffffff20;padding-top:15px}
 .hero-stat{flex:1;min-width:0}
 .hero-stat span{display:block;font-size:11px;color:#c1d9cd;margin-bottom:6px}
@@ -47,10 +47,6 @@ h3{font-size:15px;font-weight:500;margin:0}
 .section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 3px 12px}
 .section-head h2{margin:0}
 .link{border:0;background:none;color:var(--green2);font-size:12px;padding:6px}
-.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.quick{border:1px solid var(--line);background:white;border-radius:17px;padding:13px 5px;display:flex;flex-direction:column;align-items:center;gap:9px;color:var(--green)}
-.quick svg{width:22px;height:22px}
-.quick span{font-size:10px;color:#526058;text-align:center}
 .card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:11px;min-width:0}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
 .row-left{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
@@ -66,240 +62,276 @@ h3{font-size:15px;font-weight:500;margin:0}
 .empty{text-align:center;padding:25px 12px;color:var(--muted);font-size:13px}
 .primary{border:0;background:var(--green);color:white;border-radius:14px;padding:13px 17px;font-size:13px;font-weight:500}
 .secondary{border:1px solid var(--line);background:white;color:var(--green);border-radius:13px;padding:11px 14px;font-size:12px}
+.danger{border:1px solid #f1d8d5;background:#fff8f7;color:#a94c45;border-radius:13px;padding:11px 14px;font-size:12px}
 .full{width:100%}
-.actions{display:flex;gap:8px;align-items:center}
-.actions button{font-size:11px;padding:8px 10px}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.actions button{font-size:11px;padding:9px 11px}
 .form-card{background:white;border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:14px}
 label{display:block;font-size:11px;color:#748078;margin:13px 0 7px}
-
-/* Aliniere câmpuri pe iPhone */
-.form-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:10px;
- width:100%;
-}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
 .form-grid>div{min-width:0;width:100%;max-width:100%}
+
+/* Câmpuri: aliniere uniformă */
 input,select,textarea{
  display:block;width:100%;min-width:0;max-width:100%;
  box-sizing:border-box;border:1px solid #e6ebe6;
- background:#fbfcfa;border-radius:12px;padding:13px 12px;
+ background:#fbfcfa;border-radius:12px;
  color:var(--text);outline:none;font-size:14px;
+ text-align:center;
 }
+input:not([type="date"]):not([type="time"]):not([type="file"]),
+select{
+ height:48px;padding:0 12px;
+ line-height:normal;text-align:center;text-align-last:center;
+}
+textarea{
+ min-height:68px;padding:12px;line-height:1.5;
+ text-align:center;resize:vertical;
+}
+input[type="file"]{padding:12px;text-align:center}
 input:focus,select:focus,textarea:focus{border-color:#8ebca4}
 input[type="date"],input[type="time"]{
  display:block;width:100%;min-width:0;max-width:100%;
- height:52px;box-sizing:border-box;padding:10px 7px;
- font-size:14px;-webkit-appearance:none;appearance:none;
- overflow:hidden;
+ height:52px;min-height:52px;box-sizing:border-box;
+ padding:0 7px;font-size:14px;line-height:normal;
+ text-align:center;text-align-last:center;
+ -webkit-appearance:none;appearance:none;
 }
 input[type="date"]::-webkit-date-and-time-value,
 input[type="time"]::-webkit-date-and-time-value{
- text-align:center;min-width:0;width:100%;
+ display:flex;align-items:center;justify-content:center;
+ width:100%;min-width:0;min-height:100%;
+ margin:0;padding:0;text-align:center;line-height:normal;
+}
+input[type="date"]::-webkit-datetime-edit,
+input[type="time"]::-webkit-datetime-edit{
+ display:flex;align-items:center;justify-content:center;
+ padding:0;line-height:normal;
+}
+input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+input[type="time"]::-webkit-datetime-edit-fields-wrapper{
+ display:flex;align-items:center;justify-content:center;min-width:0;
 }
 input[type="date"]::-webkit-calendar-picker-indicator,
-input[type="time"]::-webkit-calendar-picker-indicator{
- margin:0;padding:0;
-}
-input[type="time"]::-webkit-datetime-edit{padding:0}
+input[type="time"]::-webkit-calendar-picker-indicator{margin:0;padding:0}
+
 .form-actions{display:flex;gap:9px;margin-top:16px}
 .form-actions>*{flex:1}
 .tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
 .tabs button{border:1px solid var(--line);background:white;border-radius:30px;padding:9px 14px;font-size:11px;white-space:nowrap;color:#66736b}
 .tabs button.active{background:var(--green);color:white;border-color:var(--green)}
-.date-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;max-width:100%;font-size:11px;color:var(--muted);line-height:1.5}
-.date-line span{overflow-wrap:anywhere;min-width:0}
-.date-badge{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;text-align:center;line-height:1.35;border-radius:9px;background:#f0f4f0;padding:5px 8px;font-size:10px;color:#526b5c}
-.event-date{font-size:11px;color:#65746a;overflow-wrap:anywhere;line-height:1.45}
+.date-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;font-size:11px;color:var(--muted);line-height:1.5}
+.date-badge{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.35;border-radius:9px;background:#f0f4f0;padding:5px 8px;font-size:10px;color:#526b5c}
 .money-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .money-box{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;min-width:0}
 .money-box span{font-size:11px;color:var(--muted)}
 .money-box strong{display:block;font-size:19px;font-weight:450;margin-top:8px;overflow-wrap:anywhere}
-.progress{height:6px;background:#edf0ed;border-radius:10px;margin-top:12px;overflow:hidden}
-.progress i{display:block;height:100%;background:#76a98b;border-radius:10px}
-.bottom{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid #e7ece7;padding:9px 5px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-.nav{border:0;background:none;color:#929b94;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9px;padding:5px 0;min-width:0}
-.nav svg{width:20px;height:20px}
+.notice{font-size:11px;color:var(--muted);line-height:1.6;margin:12px 4px}
+.bottom{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid #e7ece7;padding:9px 8px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.nav{border:0;background:none;color:#929b94;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;padding:5px 0;min-width:0}
+.nav svg{width:21px;height:21px}
 .nav.active{color:var(--green)}
 .nav.active svg{stroke-width:2}
 .nav span{white-space:nowrap}
-.notice{font-size:11px;color:var(--muted);line-height:1.6;margin:12px 4px}
-.settings-row{padding:15px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
-.settings-row:last-child{border:0}
 .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#183e32;color:white;padding:12px 18px;border-radius:13px;font-size:12px;z-index:30;display:none;max-width:90%;text-align:center}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.calendar-head button{border:1px solid var(--line);background:white;color:var(--green);border-radius:10px;padding:8px 12px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal-day{min-height:43px;background:white;border:1px solid var(--line);border-radius:11px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:12px;color:var(--text);position:relative}
+.cal-day.muted{color:#bdc4be;background:#f8f9f7}
+.cal-day.today{border-color:#4f9470;color:var(--green);font-weight:700}
+.cal-day.has-event:after{content:"";width:5px;height:5px;border-radius:50%;background:#4f9470;position:absolute;bottom:5px}
+.cal-label{text-align:center;font-size:10px;color:var(--muted);padding:5px 0}
 @media(max-width:360px){
- main{padding:0 13px}
- header{padding-left:17px;padding-right:17px}
- .hero-amount{font-size:30px}
- .quick-grid{gap:6px}
- .quick span{font-size:9px}
- .nav{font-size:8px}
- .nav svg{width:18px;height:18px}
- .form-card{padding:13px}
- .form-grid{gap:8px}
- input[type="date"],input[type="time"]{font-size:12px;padding-left:4px;padding-right:4px}
+ main{padding:0 13px}header{padding-left:17px;padding-right:17px}
+ .hero-amount{font-size:30px}.nav{font-size:9px}.nav svg{width:19px;height:19px}
+ .form-card{padding:13px}.form-grid{gap:8px}
+ input[type="date"],input[type="time"]{font-size:12px;padding-left:3px;padding-right:3px}
+ .actions{gap:6px}.actions button{padding:8px}
 }
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="brand">ZUNO<small>CONTROLUL BANILOR TALE</small></div>
- <div class="header-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></div>
+ <div class="brand">ZUNO<small>ORGANIZAREA TA, ÎNTR-UN SINGUR LOC</small></div>
+ <div class="header-icon">
+  <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+ </div>
 </header>
-<main>
 
+<main>
 <section class="page active" id="home">
  <div class="greeting" id="todayGreeting">Bine ai revenit</div>
  <h1>Privirea de ansamblu</h1>
  <div class="hero">
-  <div class="hero-label">Disponibil luna aceasta</div>
-  <div class="hero-amount" id="homeBalance">0,00 lei</div>
+  <div class="hero-label">Cheltuieli înregistrate luna aceasta</div>
+  <div class="hero-amount" id="homeExpenses">0,00 lei</div>
   <div class="hero-bottom">
-   <div class="hero-stat"><span>Venituri</span><strong id="homeIncome">0 lei</strong></div>
-   <div class="hero-stat"><span>Cheltuieli</span><strong id="homeExpenses">0 lei</strong></div>
+   <div class="hero-stat"><span>Abonamente</span><strong id="homeSubs">0 lei</strong></div>
+   <div class="hero-stat"><span>Facturi neachitate</span><strong id="homeBills">0 lei</strong></div>
   </div>
  </div>
  <div class="section-head"><h2>Acces rapid</h2></div>
- <div class="quick-grid">
-  <button class="quick" onclick="openPage('money')"><svg viewBox="0 0 24 24"><path d="M3 6h18v14H3z"/><path d="M3 9h18M7 4h10M16 14h2"/></svg><span>Bani</span></button>
-  <button class="quick" onclick="openPage('payments')"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Plăți</span></button>
-  <button class="quick" onclick="openPage('car')"><svg viewBox="0 0 24 24"><path d="m5 11 2-5h10l2 5 2 2v6h-3v-2H6v2H3v-6z"/><path d="M5 11h14"/></svg><span>Mașină</span></button>
-  <button class="quick" onclick="openPage('agenda')"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span>Agendă</span></button>
+ <div class="money-grid">
+  <button class="card" style="text-align:left;border:1px solid var(--line)" onclick="openPage('subscriptions')">
+   <div class="small-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+   <div class="row-title" style="margin-top:10px">Abonamente</div><div class="row-sub">Plăți și reînnoiri</div>
+  </button>
+  <button class="card" style="text-align:left;border:1px solid var(--line)" onclick="openPage('bills')">
+   <div class="small-icon"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div>
+   <div class="row-title" style="margin-top:10px">Facturi</div><div class="row-sub">Scadențe și plăți</div>
+  </button>
+  <button class="card" style="text-align:left;border:1px solid var(--line)" onclick="openPage('car')">
+   <div class="small-icon"><svg viewBox="0 0 24 24"><path d="m5 11 2-5h10l2 5 2 2v6h-3v-2H6v2H3v-6z"/><path d="M5 11h14"/></svg></div>
+   <div class="row-title" style="margin-top:10px">Mașină</div><div class="row-sub">Costuri și documente</div>
+  </button>
+  <button class="card" style="text-align:left;border:1px solid var(--line)" onclick="openPage('plans')">
+   <div class="small-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></div>
+   <div class="row-title" style="margin-top:10px">Planuri</div><div class="row-sub">Calendar și activități</div>
+  </button>
  </div>
- <div class="section-head"><h2>Următoarele scadențe</h2><button class="link" onclick="openPage('payments')">Vezi toate</button></div>
+ <div class="section-head"><h2>Următoarele scadențe</h2></div>
  <div id="homeDue"></div>
- <div class="section-head"><h2>Activitate recentă</h2><button class="link" onclick="openPage('money')">Vezi toate</button></div>
- <div id="homeActivity"></div>
+ <div class="section-head"><h2>Următoarele planuri</h2><button class="link" onclick="openPage('plans')">Vezi calendarul</button></div>
+ <div id="homeEvents"></div>
+ <div class="section-head"><h2>Backup și siguranță</h2></div>
+ <div class="card">
+  <p class="notice">Păstrează o copie a datelor tale pentru a le putea recupera dacă schimbi telefonul sau browserul.</p>
+  <button class="primary full" onclick="exportData()">Descarcă backup</button>
+  <label for="importFile">Restaurează un backup</label>
+  <input type="file" id="importFile" accept=".json,application/json">
+ </div>
+ <p class="notice">Datele acestei versiuni sunt salvate în browserul dispozitivului. Conectarea automată la e-mail, Apple sau furnizori nu este încă activă.</p>
 </section>
 
-<section class="page" id="money">
- <div class="greeting">Situația ta financiară</div><h1>Banii mei</h1>
+<section class="page" id="subscriptions">
+ <div class="greeting">Plățile recurente</div><h1>Abonamente</h1>
  <div class="money-grid">
-  <div class="money-box"><span>Venituri luna aceasta</span><strong id="moneyIncome">0 lei</strong></div>
-  <div class="money-box"><span>Cheltuieli luna aceasta</span><strong id="moneyExpenses">0 lei</strong></div>
-  <div class="money-box"><span>Diferență</span><strong id="moneyBalance">0 lei</strong></div>
-  <div class="money-box"><span>Economii înregistrate</span><strong id="moneySavings">0 lei</strong></div>
+  <div class="money-box"><span>Cost lunar estimat</span><strong id="subMonthly">0,00 lei</strong></div>
+  <div class="money-box"><span>Abonamente active</span><strong id="subCount">0</strong></div>
  </div>
- <div class="section-head"><h2>Adaugă o tranzacție</h2></div>
+ <div class="section-head"><h2>Adaugă un abonament</h2></div>
  <div class="form-card">
-  <form id="transactionForm">
-   <label>Descriere</label><input id="tTitle" placeholder="Ex. Salariu, cumpărături" required>
+  <form id="subForm">
+   <label>Numele abonamentului</label><input id="sTitle" placeholder="Ex. Netflix, Spotify" required>
    <div class="form-grid">
-    <div><label>Sumă (lei)</label><input id="tAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
-    <div><label>Tip</label><select id="tType"><option value="expense">Cheltuială</option><option value="income">Venit</option><option value="saving">Economisire</option></select></div>
+    <div><label>Sumă (lei)</label><input id="sAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+    <div><label>Următoarea plată</label><input id="sDate" type="date" required></div>
    </div>
    <div class="form-grid">
-    <div><label>Categorie</label><select id="tCategory"><option>Altele</option><option>Locuință</option><option>Mâncare</option><option>Transport</option><option>Sănătate</option><option>Divertisment</option><option>Salariu</option><option>Economii</option></select></div>
-    <div><label>Data</label><input id="tDate" type="date" required></div>
+    <div><label>Repetare</label><select id="sRepeat"><option value="monthly">Lunar</option><option value="yearly">Anual</option><option value="none">O singură dată</option></select></div>
+    <div><label>Furnizor</label><input id="sProvider" placeholder="Ex. Netflix"></div>
    </div>
-   <div class="form-actions"><button class="primary full" type="submit">Adaugă tranzacția</button></div>
+   <label>Pagina oficială de plată (opțional)</label><input id="sPayUrl" type="url" placeholder="https://...">
+   <label>Pagina oficială de anulare (opțional)</label><input id="sCancelUrl" type="url" placeholder="https://...">
+   <div class="form-actions"><button class="primary full" type="submit">Salvează abonamentul</button></div>
   </form>
  </div>
- <div class="section-head"><h2>Tranzacții</h2></div>
- <div class="tabs" id="transactionTabs">
-  <button class="active" data-filter="all">Toate</button><button data-filter="income">Venituri</button><button data-filter="expense">Cheltuieli</button><button data-filter="saving">Economii</button>
+ <div class="section-head"><h2>Abonamentele mele</h2></div>
+ <div class="tabs" id="subTabs">
+  <button class="active" data-filter="active">Active</button>
+  <button data-filter="cancelled">Anulate</button>
+  <button data-filter="all">Toate</button>
  </div>
- <div id="transactionList"></div>
+ <div id="subList"></div>
+ <p class="notice">Butoanele de plată și anulare deschid paginile oficiale configurate. ZUNO nu poate confirma singură o plată sau anulare fără o integrare cu furnizorul.</p>
 </section>
 
-<section class="page" id="payments">
- <div class="greeting">Facturi și obligații</div><h1>Plăți și abonamente</h1>
+<section class="page" id="bills">
+ <div class="greeting">Facturi și obligații</div><h1>Facturi</h1>
  <div class="money-grid">
-  <div class="money-box"><span>Total înregistrat</span><strong id="paymentTotal">0 lei</strong></div>
-  <div class="money-box"><span>Neachitate</span><strong id="paymentPending">0 lei</strong></div>
+  <div class="money-box"><span>Total înregistrat</span><strong id="billTotal">0,00 lei</strong></div>
+  <div class="money-box"><span>Neachitate</span><strong id="billPending">0,00 lei</strong></div>
  </div>
- <div class="section-head"><h2>Adaugă o plată</h2></div>
+ <div class="section-head"><h2>Adaugă o factură</h2></div>
  <div class="form-card">
-  <form id="paymentForm">
-   <label>Denumire</label><input id="pTitle" placeholder="Ex. Netflix, chirie, rată" required>
+  <form id="billForm">
+   <label>Denumire</label><input id="bTitle" placeholder="Ex. Electricitate, chirie, rată" required>
    <div class="form-grid">
-    <div><label>Sumă (lei)</label><input id="pAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
-    <div><label>Scadență</label><input id="pDate" type="date" required></div>
+    <div><label>Sumă (lei)</label><input id="bAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+    <div><label>Scadență</label><input id="bDate" type="date" required></div>
    </div>
    <div class="form-grid">
-    <div><label>Tip plată</label><select id="pType"><option>Abonament</option><option>Factură</option><option>Chirie</option><option>Rată / credit</option><option>Altă plată</option></select></div>
-    <div><label>Repetare</label><select id="pRepeat"><option value="none">Fără repetare</option><option value="monthly">Lunar</option><option value="yearly">Anual</option></select></div>
+    <div><label>Categorie</label><select id="bType"><option>Factură</option><option>Electricitate</option><option>Gaze</option><option>Apă</option><option>Internet</option><option>Telefon</option><option>Chirie</option><option>Rată / credit</option><option>Altă plată</option></select></div>
+    <div><label>Repetare</label><select id="bRepeat"><option value="none">Fără repetare</option><option value="monthly">Lunar</option><option value="yearly">Anual</option></select></div>
    </div>
-   <div class="form-actions"><button class="primary full" type="submit">Salvează plata</button></div>
+   <label>Pagina oficială de plată (opțional)</label><input id="bPayUrl" type="url" placeholder="https://...">
+   <div class="form-actions"><button class="primary full" type="submit">Salvează factura</button></div>
   </form>
  </div>
- <div class="section-head"><h2>Plățile mele</h2></div>
- <div class="tabs" id="paymentTabs">
-  <button class="active" data-filter="all">Toate</button><button data-filter="pending">De achitat</button><button data-filter="paid">Achitate</button>
+ <div class="section-head"><h2>Facturile mele</h2></div>
+ <div class="tabs" id="billTabs">
+  <button class="active" data-filter="all">Toate</button>
+  <button data-filter="pending">De achitat</button>
+  <button data-filter="paid">Achitate</button>
  </div>
- <div id="paymentList"></div>
+ <div id="billList"></div>
 </section>
 
 <section class="page" id="car">
- <div class="greeting">Evidența costurilor auto</div><h1>Mașina mea</h1>
+ <div class="greeting">Evidența costurilor și documentelor auto</div><h1>Mașina mea</h1>
  <div class="hero">
   <div class="hero-label">Costuri auto înregistrate anul acesta</div>
   <div class="hero-amount" id="carYearTotal">0,00 lei</div>
-  <div class="hero-bottom"><div class="hero-stat"><span>Înregistrări</span><strong id="carCount">0</strong></div><div class="hero-stat"><span>An curent</span><strong id="carYear"></strong></div></div>
+  <div class="hero-bottom">
+   <div class="hero-stat"><span>Înregistrări</span><strong id="carCount">0</strong></div>
+   <div class="hero-stat"><span>An curent</span><strong id="carYear"></strong></div>
+  </div>
  </div>
- <div class="section-head"><h2>Adaugă un cost auto</h2></div>
+ <div class="section-head"><h2>Adaugă un cost sau document</h2></div>
  <div class="form-card">
   <form id="carForm">
-   <label>Descriere</label><input id="cTitle" placeholder="Ex. RCA, combustibil, ITP" required>
+   <label>Denumire</label><input id="cTitle" placeholder="Ex. RCA, combustibil, ITP" required>
    <div class="form-grid">
-    <div><label>Sumă (lei)</label><input id="cAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
-    <div><label>Data</label><input id="cDate" type="date" required></div>
+    <div><label>Sumă (lei)</label><input id="cAmount" type="number" min="0" step="0.01" placeholder="0.00" required></div>
+    <div><label>Data plății / expirării</label><input id="cDate" type="date" required></div>
    </div>
-   <label>Categorie</label><select id="cType"><option>RCA</option><option>CASCO</option><option>ITP</option><option>Rovinietă</option><option>Combustibil</option><option>Reparații</option><option>Impozit</option><option>Anvelope</option><option>Altele</option></select>
-   <div class="form-actions"><button class="primary full" type="submit">Adaugă costul</button></div>
+   <label>Categorie</label><select id="cType"><option>RCA</option><option>CASCO</option><option>ITP</option><option>Rovinietă</option><option>Combustibil</option><option>Reparații</option><option>Impozit</option><option>Anvelope</option><option>Revizie</option><option>Altele</option></select>
+   <div class="form-actions"><button class="primary full" type="submit">Adaugă înregistrarea</button></div>
   </form>
  </div>
- <div class="section-head"><h2>Istoric auto</h2></div><div id="carList"></div>
+ <div class="section-head"><h2>Istoric auto</h2></div>
+ <div id="carList"></div>
+ <p class="notice">Pentru moment, datele auto sunt introduse de utilizator. Detectarea automată din documente și e-mail va necesita conectări autorizate.</p>
 </section>
 
-<section class="page" id="agenda">
- <div class="greeting">Nu uita ce contează</div><h1>Agenda mea</h1>
- <div class="section-head"><h2>Adaugă un eveniment</h2></div>
+<section class="page" id="plans">
+ <div class="greeting">Organizează ce urmează</div><h1>Planurile mele</h1>
+ <div class="section-head"><h2>Calendar</h2></div>
+ <div class="card">
+  <div class="calendar-head">
+   <button type="button" onclick="changeMonth(-1)" aria-label="Luna anterioară">‹</button>
+   <strong id="calendarMonth"></strong>
+   <button type="button" onclick="changeMonth(1)" aria-label="Luna următoare">›</button>
+  </div>
+  <div class="calendar" id="calendarGrid"></div>
+ </div>
+ <div class="section-head"><h2>Creează un plan sau eveniment</h2></div>
  <div class="form-card">
   <form id="eventForm">
-   <label>Titlu</label><input id="eTitle" placeholder="Ex. Programare medic, ITP" required>
+   <label>Titlu</label><input id="eTitle" placeholder="Ex. Vacanță, programare, obiectiv" required>
    <div class="form-grid">
     <div><label>Data</label><input id="eDate" type="date" required></div>
     <div><label>Ora</label><input id="eTime" type="time"></div>
    </div>
-   <label>Categorie</label><select id="eType"><option>Personal</option><option>Medical</option><option>Documente</option><option>Auto</option><option>Financiar</option><option>Altele</option></select>
+   <label>Categorie</label><select id="eType"><option>Personal</option><option>Obiectiv</option><option>Medical</option><option>Documente</option><option>Auto</option><option>Financiar</option><option>Vacanță</option><option>Altele</option></select>
    <label>Detalii (opțional)</label><textarea id="eNote" rows="2" placeholder="Adaugă detalii..."></textarea>
-   <div class="form-actions"><button class="primary full" type="submit">Adaugă în agendă</button></div>
+   <div class="form-actions"><button class="primary full" type="submit">Adaugă în calendar</button></div>
   </form>
  </div>
- <div class="section-head"><h2>Evenimente și termene</h2></div><div id="eventList"></div>
- <p class="notice">Evenimentele sunt păstrate în aplicație. Această versiune nu trimite notificări atunci când aplicația este închisă.</p>
-</section>
-
-<section class="page" id="settings">
- <div class="greeting">Preferințele aplicației</div><h1>Setări</h1>
- <div class="card">
-  <div class="settings-row"><span>Versiune aplicație</span><span class="pill">ZUNO 7.2</span></div>
-  <div class="settings-row"><span>Monedă</span><strong>RON · Lei</strong></div>
-  <div class="settings-row"><span>Datele tale</span><span class="pill">Stocare locală</span></div>
- </div>
- <div class="section-head"><h2>Backup și siguranță</h2></div>
- <div class="card">
-  <p class="notice">Salvează o copie a datelor tale pentru a le putea recupera dacă schimbi telefonul sau browserul.</p>
-  <button class="primary full" onclick="exportData()">Descarcă backup</button>
-  <label for="importFile">Restaurează un backup</label><input type="file" id="importFile" accept=".json,application/json">
- </div>
- <div class="section-head"><h2>Despre ZUNO</h2></div>
- <div class="card">
-  <p class="notice">ZUNO te ajută să îți organizezi veniturile, cheltuielile, plățile, costurile auto și evenimentele importante.</p>
-  <p class="notice">Datele sunt salvate în browserul dispozitivului tău. Nu există sincronizare online sau conectare la conturi bancare în această versiune.</p>
- </div>
+ <div class="section-head"><h2>Planuri și evenimente</h2></div>
+ <div id="eventList"></div>
+ <p class="notice">Calendarul și evenimentele tale sunt salvate pe acest dispozitiv. Această versiune nu trimite notificări când aplicația este închisă.</p>
 </section>
 </main>
 
 <nav class="bottom">
  <button class="nav active" data-page="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg><span>Acasă</span></button>
- <button class="nav" data-page="money"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 15h3"/></svg><span>Bani</span></button>
- <button class="nav" data-page="payments"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h4"/></svg><span>Plăți</span></button>
- <button class="nav" data-page="car"><svg viewBox="0 0 24 24"><path d="m5 11 2-5h10l2 5 2 2v6h-3v-2H6v2H3v-6z"/><path d="M5 11h14"/></svg><span>Auto</span></button>
- <button class="nav" data-page="agenda"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span>Agendă</span></button>
- <button class="nav" data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.9h-3l-.3-1.9a8 8 0 0 1-1.8-1l-1.7.7-1.5-2.6 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.8-1l.3-1.9h3l.3 1.9a8 8 0 0 1 1.8 1l1.7-.7 1.5 2.6-1.4 1.1a7 7 0 0 1 0 2Z"/></svg><span>Setări</span></button>
+ <button class="nav" data-page="subscriptions"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Abonamente</span></button>
+ <button class="nav" data-page="bills"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Facturi</span></button>
+ <button class="nav" data-page="car"><svg viewBox="0 0 24 24"><path d="m5 11 2-5h10l2 5 2 2v6h-3v-2H6v2H3v-6z"/><path d="M5 11h14"/></svg><span>Mașină</span></button>
+ <button class="nav" data-page="plans"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span>Planuri</span></button>
 </nav>
 <div class="toast" id="toast"></div>
 </div>
@@ -323,14 +355,17 @@ const money=n=>Number(n||0).toLocaleString('ro-RO',{minimumFractionDigits:2,maxi
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateText=s=>{
  if(!s)return 'Dată nespecificată';
- const p=s.split('-');
+ const p=String(s).split('-');
  return p.length===3?`${p[2]}.${p[1]}.${p[0]}`:s;
 };
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render();}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(data));render();}
+ catch(e){alert('Nu s-au putut salva datele. Verifică spațiul disponibil în browser.');}
+}
 function toast(msg){
  const el=$('toast');el.textContent=msg;el.style.display='block';
  clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>el.style.display='none',2300);
+ window.toastTimer=setTimeout(()=>el.style.display='none',2600);
 }
 function openPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
@@ -338,81 +373,193 @@ function openPage(id){
  window.scrollTo({top:0,behavior:'smooth'});render();
 }
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
+function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function removeItem(type,id){
  if(!confirm('Sigur vrei să ștergi această înregistrare?'))return;
  data[type]=data[type].filter(x=>String(x.id)!==String(id));
  save();toast('Înregistrare ștearsă');
 }
-function monthItems(list){const m=today().slice(0,7);return list.filter(x=>(x.date||'').slice(0,7)===m);}
-function total(list){return list.reduce((s,x)=>s+Number(x.amount||0),0);}
-function empty(msg){return `<div class="card empty">${msg}</div>`;}
-
-function transactionCard(x){
- const sign=x.type==='income'?'+':x.type==='saving'?'↗':'−';
- return `<div class="card"><div class="row">
- <div class="row-left"><div class="small-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M6 4h12v16H6zM9 12h6"/></svg></div>
- <div class="row-info"><div class="row-title">${esc(x.title)}</div><div class="row-sub">${esc(x.category||'Altele')} · ${dateText(x.date)}</div></div></div>
- <div style="text-align:right"><div class="row-amount">${sign} ${money(x.amount)}</div><button class="link" onclick="removeItem('transactions','${esc(x.id)}')">Șterge</button></div>
- </div></div>`;
+function total(list){return list.reduce((s,x)=>s+Number(x.amount||0),0)}
+function empty(msg){return `<div class="card empty">${msg}</div>`}
+function safeUrl(value){
+ try{
+  const u=new URL(String(value||''));
+  return u.protocol==='https:'||u.protocol==='http:'?u.href:null;
+ }catch(e){return null}
 }
-function paymentCard(x){
- const overdue=x.status!=='paid'&&x.date<today();
- return `<div class="card"><div class="row">
- <div class="row-left"><div class="small-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
- <div class="row-info"><div class="row-title">${esc(x.title)}</div>
- <div class="row-sub">${esc(x.type||'Plată')} · ${x.repeat==='monthly'?'Lunar':x.repeat==='yearly'?'Anual':'O singură dată'}</div>
- <div class="date-line"><span>Scadență:</span><span class="date-badge">${dateText(x.date)}</span></div>
- </div></div>
- <div style="text-align:right;flex-shrink:0"><div class="row-amount">${money(x.amount)}</div><span class="pill ${x.status==='paid'?'':'red'}">${x.status==='paid'?'Achitată':overdue?'Întârziată':'De achitat'}</span></div>
- </div>
- <div class="actions" style="justify-content:flex-end;margin-top:12px">
- <button class="secondary" onclick="togglePaid('${esc(x.id)}')">${x.status==='paid'?'Marchează neachitată':'Marchează achitată'}</button>
- <button class="secondary" onclick="removeItem('payments','${esc(x.id)}')">Șterge</button>
- </div></div>`;
+function openExternal(url,message){
+ const safe=safeUrl(url);
+ if(!safe){toast(message);return}
+ window.open(safe,'_blank','noopener,noreferrer');
 }
-function togglePaid(id){
+function paymentStatus(x){return x.status==='paid'?'paid':'pending'}
+function subscriptionStatus(x){return x.subscriptionStatus==='cancelled'?'cancelled':'active'}
+function isSubscription(x){
+ return String(x.type||'').toLowerCase().includes('abon');
+}
+function setSubscriptionStatus(id,status){
  const x=data.payments.find(p=>String(p.id)===String(id));if(!x)return;
- x.status=x.status==='paid'?'pending':'paid';save();toast('Status actualizat');
+ if(status==='cancelled'){
+  if(!confirm('Ai anulat deja abonamentul la furnizor? Confirmă doar dacă ai finalizat anularea.'))return;
+  x.subscriptionStatus='cancelled';
+ }else{x.subscriptionStatus='active'}
+ save();toast(status==='cancelled'?'Abonament marcat ca anulat':'Abonament reactivat');
+}
+function markPaid(id,type){
+ const x=data.payments.find(p=>String(p.id)===String(id));if(!x)return;
+ if(type==='subscription'&&subscriptionStatus(x)==='cancelled'){
+  toast('Acest abonament este marcat ca anulat.');return;
+ }
+ if(x.status==='paid'){x.status='pending'}
+ else{
+  if(!confirm('Confirmi că ai efectuat plata?'))return;
+  x.status='paid';
+ }
+ save();toast(x.status==='paid'?'Plata a fost marcată ca achitată':'Plata a fost marcată ca neachitată');
+}
+function monthlyCost(x){
+ const amount=Number(x.amount||0);
+ if(x.repeat==='yearly')return amount/12;
+ if(x.repeat==='none')return 0;
+ return amount;
+}
+function subscriptionCard(x){
+ const status=subscriptionStatus(x);
+ const overdue=x.status!=='paid'&&x.date<today();
+ return `<div class="card">
+  <div class="row">
+   <div class="row-left">
+    <div class="small-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+    <div class="row-info">
+     <div class="row-title">${esc(x.title)}</div>
+     <div class="row-sub">${esc(x.provider||x.type||'Abonament')} · ${x.repeat==='monthly'?'Lunar':x.repeat==='yearly'?'Anual':'O singură dată'}</div>
+     <div class="date-line"><span>Următoarea plată:</span><span class="date-badge">${dateText(x.date)}</span></div>
+    </div>
+   </div>
+   <div style="text-align:right;flex-shrink:0">
+    <div class="row-amount">${money(x.amount)}</div>
+    <span class="pill ${status==='cancelled'?'gray':overdue?'red':''}">${status==='cancelled'?'Anulat':x.status==='paid'?'Achitat':overdue?'Întârziat':'Activ'}</span>
+   </div>
+  </div>
+  <div class="actions" style="justify-content:flex-end;margin-top:13px">
+   ${status==='active'?`<button class="primary" onclick="openExternal('${esc(x.payUrl||'')}','Nu există o pagină de plată configurată pentru acest abonament.')">Plătește</button>
+   <button class="danger" onclick="openCancel('${esc(x.id)}')">Anulează</button>`:`<button class="secondary" onclick="setSubscriptionStatus('${esc(x.id)}','active')">Marchează activ</button>`}
+   <button class="secondary" onclick="removeItem('payments','${esc(x.id)}')">Șterge</button>
+  </div>
+  ${x.status==='paid'?'<div class="row-sub">Plată marcată ca achitată.</div>':''}
+ </div>`;
+}
+function openCancel(id){
+ const x=data.payments.find(p=>String(p.id)===String(id));if(!x)return;
+ const url=safeUrl(x.cancelUrl);
+ if(url){
+  window.open(url,'_blank','noopener,noreferrer');
+  toast('Deschide pagina oficială și finalizează anularea acolo.');
+ }else{
+  toast('Nu este configurată pagina oficială de anulare pentru acest abonament.');
+ }
+}
+function billCard(x){
+ const overdue=x.status!=='paid'&&x.date<today();
+ return `<div class="card">
+  <div class="row">
+   <div class="row-left">
+    <div class="small-icon"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div>
+    <div class="row-info">
+     <div class="row-title">${esc(x.title)}</div>
+     <div class="row-sub">${esc(x.type||'Factură')} · ${x.repeat==='monthly'?'Lunar':x.repeat==='yearly'?'Anual':'O singură dată'}</div>
+     <div class="date-line"><span>Scadență:</span><span class="date-badge">${dateText(x.date)}</span></div>
+    </div>
+   </div>
+   <div style="text-align:right;flex-shrink:0">
+    <div class="row-amount">${money(x.amount)}</div>
+    <span class="pill ${x.status==='paid'?'':overdue?'red':''}">${x.status==='paid'?'Achitată':overdue?'Întârziată':'De achitat'}</span>
+   </div>
+  </div>
+  <div class="actions" style="justify-content:flex-end;margin-top:12px">
+   <button class="primary" onclick="openExternal('${esc(x.payUrl||'')}','Nu există o pagină de plată configurată pentru această factură.')">Plătește</button>
+   <button class="secondary" onclick="markPaid('${esc(x.id)}','bill')">${x.status==='paid'?'Marchează neachitată':'Marchează achitată'}</button>
+   <button class="secondary" onclick="removeItem('payments','${esc(x.id)}')">Șterge</button>
+  </div>
+ </div>`;
 }
 function carCard(x){
  return `<div class="card"><div class="row">
- <div class="row-left"><div class="small-icon"><svg viewBox="0 0 24 24"><path d="m5 11 2-5h10l2 5 2 2v6h-3v-2H6v2H3v-6z"/><path d="M5 11h14"/></svg></div>
- <div class="row-info"><div class="row-title">${esc(x.title)}</div><div class="row-sub">${esc(x.type)} · ${dateText(x.date)}</div></div></div>
- <div style="text-align:right"><div class="row-amount">${money(x.amount)}</div><button class="link" onclick="removeItem('cars','${esc(x.id)}')">Șterge</button></div>
+  <div class="row-left">
+   <div class="small-icon"><svg viewBox="0 0 24 24"><path d="m5 11 2-5h10l2 5 2 2v6h-3v-2H6v2H3v-6z"/><path d="M5 11h14"/></svg></div>
+   <div class="row-info"><div class="row-title">${esc(x.title)}</div><div class="row-sub">${esc(x.type||'Auto')} · ${dateText(x.date)}</div></div>
+  </div>
+  <div style="text-align:right"><div class="row-amount">${money(x.amount)}</div><button class="link" onclick="removeItem('cars','${esc(x.id)}')">Șterge</button></div>
  </div></div>`;
 }
 function eventCard(x){
  return `<div class="card"><div class="row">
- <div class="row-left"><div class="small-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></div>
- <div class="row-info"><div class="row-title">${esc(x.title)}</div>
- <div class="event-date">${dateText(x.date)}${x.time?' · '+esc(x.time):''} · ${esc(x.type)}</div>
- ${x.note?`<div class="row-sub">${esc(x.note)}</div>`:''}</div></div>
- <button class="link" onclick="removeItem('events','${esc(x.id)}')">Șterge</button>
+  <div class="row-left">
+   <div class="small-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></div>
+   <div class="row-info">
+    <div class="row-title">${esc(x.title)}</div>
+    <div class="row-sub">${dateText(x.date)}${x.time?' · '+esc(x.time):''} · ${esc(x.type||'Personal')}</div>
+    ${x.note?`<div class="row-sub">${esc(x.note)}</div>`:''}
+   </div>
+  </div>
+  <button class="link" onclick="removeItem('events','${esc(x.id)}')">Șterge</button>
  </div></div>`;
 }
+let currentSubFilter='active',currentBillFilter='all';
+let calendarDate=new Date();
+function renderCalendar(){
+ const y=calendarDate.getFullYear(),m=calendarDate.getMonth();
+ $('calendarMonth').textContent=new Intl.DateTimeFormat('ro-RO',{month:'long',year:'numeric'}).format(calendarDate);
+ const first=new Date(y,m,1);
+ const start=(first.getDay()+6)%7;
+ const days=new Date(y,m+1,0).getDate();
+ const prevDays=new Date(y,m,0).getDate();
+ const eventDates=new Set(data.events.map(e=>e.date));
+ const labels=['Lu','Ma','Mi','Jo','Vi','Sâ','Du'];
+ let html=labels.map(x=>`<div class="cal-label">${x}</div>`).join('');
+ for(let i=0;i<42;i++){
+  let day,month=m,muted=false;
+  if(i<start){day=prevDays-start+i+1;month=m-1;muted=true}
+  else if(i>=start+days){day=i-start-days+1;month=m+1;muted=true}
+  else day=i-start+1;
+  const d=new Date(y,month,day);
+  const iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const classes=['cal-day',muted?'muted':'',iso===today()?'today':'',eventDates.has(iso)?'has-event':''].filter(Boolean).join(' ');
+  html+=`<div class="${classes}" title="${eventDates.has(iso)?'Ai un eveniment':''}">${day}</div>`;
+ }
+ $('calendarGrid').innerHTML=html;
+}
+function changeMonth(n){
+ calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()+n,1);
+ renderCalendar();
+}
 function render(){
- const mt=monthItems(data.transactions);
- const income=total(mt.filter(x=>x.type==='income'));
- const expenses=total(mt.filter(x=>x.type==='expense'));
- const savings=total(mt.filter(x=>x.type==='saving'));
- const balance=income-expenses;
- $('homeBalance').textContent=money(balance);
- $('homeIncome').textContent=money(income);
- $('homeExpenses').textContent=money(expenses);
- $('moneyIncome').textContent=money(income);
- $('moneyExpenses').textContent=money(expenses);
- $('moneyBalance').textContent=money(balance);
- $('moneySavings').textContent=money(savings);
+ const month=today().slice(0,7);
+ const subscriptions=data.payments.filter(isSubscription);
+ const bills=data.payments.filter(x=>!isSubscription(x));
+ const activeSubs=subscriptions.filter(x=>subscriptionStatus(x)==='active');
+ const monthly=activeSubs.reduce((s,x)=>s+monthlyCost(x),0);
+ const monthlyBills=total(bills.filter(x=>x.status!=='paid'&&(x.date||'').slice(0,7)===month));
+ const monthCar=total(data.cars.filter(x=>(x.date||'').slice(0,7)===month));
+ const monthSubs=activeSubs.filter(x=>(x.date||'').slice(0,7)===month).reduce((s,x)=>s+Number(x.amount||0),0);
+ $('homeExpenses').textContent=money(monthSubs+monthlyBills+monthCar);
+ $('homeSubs').textContent=money(monthly);
+ $('homeBills').textContent=money(total(bills.filter(x=>x.status!=='paid')));
 
- const due=[...data.payments].filter(x=>x.status!=='paid').sort((a,b)=>(a.date||'').localeCompare(b.date||'')).slice(0,3);
- $('homeDue').innerHTML=due.length?due.map(paymentCard).join(''):empty('Nu ai plăți viitoare înregistrate.');
- const recent=[...data.transactions].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,3);
- $('homeActivity').innerHTML=recent.length?recent.map(transactionCard).join(''):empty('Tranzacțiile tale vor apărea aici.');
+ const due=bills.filter(x=>x.status!=='paid').concat(activeSubs.filter(x=>x.status!=='paid'))
+  .sort((a,b)=>(a.date||'').localeCompare(b.date||'')).slice(0,4);
+ $('homeDue').innerHTML=due.length?due.map(x=>isSubscription(x)?subscriptionCard(x):billCard(x)).join(''):empty('Nu ai scadențe neachitate înregistrate.');
 
- $('paymentTotal').textContent=money(total(data.payments));
- $('paymentPending').textContent=money(total(data.payments.filter(x=>x.status!=='paid')));
- renderTransactions(currentTransactionFilter);
- renderPayments(currentPaymentFilter);
+ const upcoming=[...data.events].filter(x=>x.date>=today()).sort((a,b)=>(a.date||'').localeCompare(b.date||'')).slice(0,3);
+ $('homeEvents').innerHTML=upcoming.length?upcoming.map(eventCard).join(''):empty('Nu ai planuri viitoare înregistrate.');
+
+ $('subMonthly').textContent=money(monthly);
+ $('subCount').textContent=activeSubs.length;
+ $('billTotal').textContent=money(total(bills));
+ $('billPending').textContent=money(total(bills.filter(x=>x.status!=='paid')));
+
+ renderSubscriptions(currentSubFilter);
+ renderBills(currentBillFilter);
 
  const year=String(new Date().getFullYear());
  const cy=data.cars.filter(x=>(x.date||'').startsWith(year));
@@ -420,52 +567,64 @@ function render(){
  $('carCount').textContent=cy.length;
  $('carYear').textContent=year;
  $('carList').innerHTML=data.cars.length?[...data.cars].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(carCard).join(''):empty('Nu ai adăugat costuri auto.');
- $('eventList').innerHTML=data.events.length?[...data.events].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(eventCard).join(''):empty('Nu ai evenimente în agendă.');
+
+ $('eventList').innerHTML=data.events.length?[...data.events].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(eventCard).join(''):empty('Nu ai planuri sau evenimente în calendar.');
+ renderCalendar();
 }
-let currentTransactionFilter='all',currentPaymentFilter='all';
-function renderTransactions(filter){
- let list=[...data.transactions].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
- if(filter!=='all')list=list.filter(x=>x.type===filter);
- $('transactionList').innerHTML=list.length?list.map(transactionCard).join(''):empty('Nu există tranzacții în această categorie.');
+function renderSubscriptions(filter){
+ let list=[...data.payments].filter(isSubscription);
+ if(filter==='active')list=list.filter(x=>subscriptionStatus(x)==='active');
+ if(filter==='cancelled')list=list.filter(x=>subscriptionStatus(x)==='cancelled');
+ list.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ $('subList').innerHTML=list.length?list.map(subscriptionCard).join(''):empty('Nu există abonamente în această categorie.');
 }
-function renderPayments(filter){
- let list=[...data.payments].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+function renderBills(filter){
+ let list=[...data.payments].filter(x=>!isSubscription(x));
  if(filter==='paid')list=list.filter(x=>x.status==='paid');
  if(filter==='pending')list=list.filter(x=>x.status!=='paid');
- $('paymentList').innerHTML=list.length?list.map(paymentCard).join(''):empty('Nu există plăți în această categorie.');
+ list.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ $('billList').innerHTML=list.length?list.map(billCard).join(''):empty('Nu există facturi în această categorie.');
 }
-$('transactionTabs').addEventListener('click',e=>{
+$('subTabs').addEventListener('click',e=>{
  const b=e.target.closest('button[data-filter]');if(!b)return;
- currentTransactionFilter=b.dataset.filter;
- document.querySelectorAll('#transactionTabs button').forEach(x=>x.classList.toggle('active',x===b));
- renderTransactions(currentTransactionFilter);
+ currentSubFilter=b.dataset.filter;
+ document.querySelectorAll('#subTabs button').forEach(x=>x.classList.toggle('active',x===b));
+ renderSubscriptions(currentSubFilter);
 });
-$('paymentTabs').addEventListener('click',e=>{
+$('billTabs').addEventListener('click',e=>{
  const b=e.target.closest('button[data-filter]');if(!b)return;
- currentPaymentFilter=b.dataset.filter;
- document.querySelectorAll('#paymentTabs button').forEach(x=>x.classList.toggle('active',x===b));
- renderPayments(currentPaymentFilter);
+ currentBillFilter=b.dataset.filter;
+ document.querySelectorAll('#billTabs button').forEach(x=>x.classList.toggle('active',x===b));
+ renderBills(currentBillFilter);
 });
-function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-$('transactionForm').addEventListener('submit',e=>{
+$('subForm').addEventListener('submit',e=>{
  e.preventDefault();
- data.transactions.push({id:makeId(),title:$('tTitle').value.trim(),amount:Number($('tAmount').value),type:$('tType').value,category:$('tCategory').value,date:$('tDate').value});
- save();e.target.reset();$('tDate').value=today();toast('Tranzacție adăugată');
+ data.payments.push({
+  id:makeId(),title:$('sTitle').value.trim(),amount:Number($('sAmount').value),
+  date:$('sDate').value,type:'Abonament',repeat:$('sRepeat').value,status:'pending',
+  subscriptionStatus:'active',provider:$('sProvider').value.trim(),
+  payUrl:$('sPayUrl').value.trim(),cancelUrl:$('sCancelUrl').value.trim()
+ });
+ save();e.target.reset();$('sDate').value=today();toast('Abonament salvat');
 });
-$('paymentForm').addEventListener('submit',e=>{
+$('billForm').addEventListener('submit',e=>{
  e.preventDefault();
- data.payments.push({id:makeId(),title:$('pTitle').value.trim(),amount:Number($('pAmount').value),date:$('pDate').value,type:$('pType').value,repeat:$('pRepeat').value,status:'pending'});
- save();e.target.reset();$('pDate').value=today();toast('Plată adăugată');
+ data.payments.push({
+  id:makeId(),title:$('bTitle').value.trim(),amount:Number($('bAmount').value),
+  date:$('bDate').value,type:$('bType').value,repeat:$('bRepeat').value,
+  status:'pending',payUrl:$('bPayUrl').value.trim()
+ });
+ save();e.target.reset();$('bDate').value=today();toast('Factură salvată');
 });
 $('carForm').addEventListener('submit',e=>{
  e.preventDefault();
  data.cars.push({id:makeId(),title:$('cTitle').value.trim(),amount:Number($('cAmount').value),date:$('cDate').value,type:$('cType').value});
- save();e.target.reset();$('cDate').value=today();toast('Cost auto adăugat');
+ save();e.target.reset();$('cDate').value=today();toast('Înregistrare auto adăugată');
 });
 $('eventForm').addEventListener('submit',e=>{
  e.preventDefault();
  data.events.push({id:makeId(),title:$('eTitle').value.trim(),date:$('eDate').value,time:$('eTime').value,type:$('eType').value,note:$('eNote').value.trim()});
- save();e.target.reset();$('eDate').value=today();toast('Eveniment adăugat');
+ save();e.target.reset();$('eDate').value=today();toast('Plan adăugat în calendar');
 });
 function exportData(){
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
@@ -482,12 +641,14 @@ $('importFile').addEventListener('change',async e=>{
   if(!imported||typeof imported!=='object')throw new Error('invalid');
   for(const k of Object.keys(blank))if(imported[k]!==undefined&&!Array.isArray(imported[k]))throw new Error('invalid');
   if(!confirm('Restaurarea va înlocui datele actuale. Continui?'))return;
-  data={...blank,...imported};save();toast('Backup restaurat');
+  data={...blank,...imported};
+  for(const k of Object.keys(blank))if(!Array.isArray(data[k]))data[k]=[];
+  save();toast('Backup restaurat');
  }catch(err){alert('Fișierul nu este un backup ZUNO valid.');}
  e.target.value='';
 });
 $('todayGreeting').textContent=new Intl.DateTimeFormat('ro-RO',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
-['tDate','pDate','cDate','eDate'].forEach(id=>$(id).value=today());
+['sDate','bDate','cDate','eDate'].forEach(id=>$(id).value=today());
 render();
 </script>
 </body>
